@@ -40,6 +40,7 @@
   "panel.gotowe": "Wszystko gra. Bot ma uprawnienie Administrator i żadna groźna rola nie stoi nad jego rolą.",
   "panel.brak_admina": "Bot nie ma uprawnienia Administrator, więc nie odtworzy wszystkich kanałów i ról.",
   "panel.za_nisko": "Rola bota stoi za nisko. Bot nie ruszy osób z rolami: {role}. Przeciągnij jego rolę na samą górę.",
+  "panel.brak_2fa": "Ten serwer wymaga 2FA, a konto, na którym założono aplikację bota, go nie ma. Discord nie pozwoli wtedy botowi karać ani naprawiać. Włącz 2FA na tym koncie i uruchom bota jeszcze raz.",
   "panel.wybierz_akcje": "Zmień limit albo karę",
   "panel.lista_logi": "Kanał logów",
   "panel.lista_osoby": "Osoby bez kar",

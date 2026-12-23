@@ -4,8 +4,11 @@ use std::{
 };
 
 use serde::{Deserialize, Serialize};
-use serde_json::{Map, Value};
-use twilight_model::{channel::ChannelType, guild::Permissions};
+use serde_json::{Map, Value, json};
+use twilight_model::{
+    channel::ChannelType,
+    guild::{MfaLevel, Permissions},
+};
 
 use crate::narzedzia::{Id, MINUTA, czas_z_daty, czytaj_id};
 
@@ -173,6 +176,7 @@ pub struct Stan {
     pub od: i64,
     pub nazwa: String,
     pub wlasciciel: Option<Id>,
+    pub wymaga_2fa: bool,
     pub role: BTreeMap<Id, Rola>,
     pub kanaly: BTreeMap<Id, Kanal>,
     pub osoby: HashMap<Id, Osoba>,
@@ -238,6 +242,7 @@ impl Stan {
         let nazwa = serwer["name"].as_str().unwrap_or_default();
         nazwa.clone_into(&mut self.nazwa);
         self.wlasciciel = czytaj_id(&serwer["owner_id"]);
+        self.wymaga_2fa = serwer["mfa_level"] == json!(MfaLevel::Elevated);
     }
 
     pub fn zapisz_kanal(&mut self, kanal: &Value, teraz: i64) -> Option<Id> {

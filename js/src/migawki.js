@@ -1,3 +1,4 @@
+import { GuildMFALevel } from 'discord-api-types/v10';
 import { wedlugId } from './narzedzia.js';
 
 const SWIEZY_SLAD = 30_000;
@@ -78,6 +79,7 @@ export class Stan {
     this.od = 0;
     this.nazwa = '';
     this.wlasciciel = '';
+    this.wymaga_2fa = false;
     this.role = {};
     this.kanaly = {};
     this.osoby = {};
@@ -111,6 +113,7 @@ export class Stan {
   zmien(serwer) {
     this.nazwa = serwer.name;
     this.wlasciciel = serwer.owner_id;
+    this.wymaga_2fa = serwer.mfa_level === GuildMFALevel.Elevated;
   }
 
   zapiszKanal(kanal, teraz) {

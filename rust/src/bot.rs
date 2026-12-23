@@ -2,7 +2,10 @@ use std::{
     collections::HashMap,
     fmt::Display,
     process::exit,
-    sync::{Arc, Mutex, MutexGuard, OnceLock},
+    sync::{
+        Arc, Mutex, MutexGuard, OnceLock,
+        atomic::{AtomicBool, Ordering},
+    },
     time::Duration,
 };
 
@@ -16,7 +19,7 @@ use crate::{
     migawki::Stan,
     naprawa::{Kontekst, Naprawa, Wynik, dodane_boty, usun_boty, w_oknie},
     narzedzia::{Id, MINUTA, czas_z_id, czytaj_id, teraz, zablokuj},
-    panel::{NAZWA, PRZEDROSTEK, komenda, odpowiedz_panelu, uwaga},
+    panel::{Konto, NAZWA, PRZEDROSTEK, komenda, odpowiedz_panelu, uwaga},
     raport::{self, Raport},
     serwer::{Dane, Serwer},
     teksty::Teksty,
@@ -35,6 +38,7 @@ pub struct Bot {
     t: Arc<Teksty>,
     konfig: Konfig,
     ja: OnceLock<Id>,
+    bez_2fa: AtomicBool,
     serwery: Mutex<HashMap<Id, Arc<Serwer>>>,
 }
 
@@ -51,6 +55,7 @@ impl Bot {
             t,
             konfig,
             ja: OnceLock::new(),
+            bez_2fa: AtomicBool::new(false),
             serwery: Mutex::default(),
         })
     }
@@ -155,6 +160,8 @@ impl Bot {
         if let Some(ja) = czytaj_id(&d["user"]["id"]) {
             let _ = self.ja.set(ja);
         }
+        let bez_2fa = d["user"]["mfa_enabled"] == false;
+        self.bez_2fa.store(bez_2fa, Ordering::Relaxed);
         let nazwa = d["user"]["username"].as_str().unwrap_or_default();
         println!("{}", self.t.z("konsola.start", &[("nazwa", &nazwa)]));
         let Some(aplikacja) = czytaj_id(&d["application"]["id"]) else {
@@ -487,12 +494,13 @@ impl Bot {
             return;
         };
         let serwer = self.serwer(&d["guild_id"]);
-        let odpowiedz = match (&serwer, self.ja.get()) {
+        let bez_2fa = self.bez_2fa.load(Ordering::Relaxed);
+        let odpowiedz = match (&serwer, self.ja.get().copied()) {
             (Some(serwer), Some(ja)) => odpowiedz_panelu(
                 serwer.id,
                 &mut serwer.dane(),
                 d,
-                *ja,
+                Konto { ja, bez_2fa },
                 &self.t,
                 &self.konfig.podpis,
             ),

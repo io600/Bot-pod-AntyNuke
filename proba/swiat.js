@@ -4,7 +4,7 @@ import { odNajnizszej } from './atrapa.js';
 const { Role: ROLA, Member: OSOBA } = OverwriteType;
 const suma = (...uprawnienia) => String(uprawnienia.reduce((a, b) => a | b, 0n));
 
-export function zbudujSwiat(discord, { rolaBotaNisko = false, pozycjeRol, pozycjaKanalow } = {}) {
+export function zbudujSwiat(discord, { rolaBotaNisko = false, wymaga2fa, pozycjeRol, pozycjaKanalow } = {}) {
   const wlasciciel = '100000000000000001';
   const bot = '100000000000000002';
   const serwer = discord.zalozSerwer({
@@ -13,6 +13,7 @@ export function zbudujSwiat(discord, { rolaBotaNisko = false, pozycjeRol, pozycj
     bot,
     vanity: 'testowy',
     funkcje: ['COMMUNITY', 'ROLE_ICONS', 'ENHANCED_ROLE_COLORS'],
+    wymaga2fa,
   });
 
   const role = {};

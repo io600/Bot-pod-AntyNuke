@@ -34,6 +34,12 @@ const NAJWIECEJ_ROL_W_OPISIE: usize = 5;
 pub const NAZWA: &str = "antynuke";
 pub const PRZEDROSTEK: &str = "an:";
 
+#[derive(Clone, Copy)]
+pub struct Konto {
+    pub ja: Id,
+    pub bez_2fa: bool,
+}
+
 pub fn komenda(t: &Teksty) -> Value {
     json!({
         "name": NAZWA,
@@ -52,7 +58,8 @@ fn prog(akcja: Akcja, t: &Teksty) -> String {
     }
 }
 
-pub fn gotowosc(serwer: Id, dane: &Dane, ja: Id, t: &Teksty) -> Vec<String> {
+pub fn gotowosc(serwer: Id, dane: &Dane, bot: Konto, t: &Teksty) -> Vec<String> {
+    let Konto { ja, bez_2fa } = bot;
     let stan = &dane.stan;
     let moja = stan.najwyzsza(ja);
     let wyzej = |rola: &&Rola| moja.is_none_or(|moja| od_najnizszej(rola, moja).is_gt());
@@ -76,6 +83,9 @@ pub fn gotowosc(serwer: Id, dane: &Dane, ja: Id, t: &Teksty) -> Vec<String> {
             "panel.za_nisko",
             &[("role", &nazwy.collect::<Vec<_>>().join(", "))],
         ));
+    }
+    if stan.wymaga_2fa && bez_2fa {
+        uwagi.push(t.t("panel.brak_2fa"));
     }
     if uwagi.is_empty() {
         return vec![t.t("panel.gotowe")];
@@ -181,12 +191,12 @@ fn opis_akcji(akcje: &BTreeMap<Klucz, Akcja>, t: &Teksty) -> (String, Vec<Value>
     (linie.join("\n"), opcje)
 }
 
-pub fn tresc_panelu(serwer: Id, dane: &Dane, ja: Id, t: &Teksty, podpis: &str) -> Value {
+pub fn tresc_panelu(serwer: Id, dane: &Dane, bot: Konto, t: &Teksty, podpis: &str) -> Value {
     let wlaczone = dane.ustawienia.wlaczone;
     let wybrane = Wybrane::z(dane);
     let (akcje, opcje) = opis_akcji(&dane.ustawienia.akcje, t);
     let mut gotowe = vec![format!("### {}", t.t("panel.gotowosc"))];
-    gotowe.extend(gotowosc(serwer, dane, ja, t));
+    gotowe.extend(gotowosc(serwer, dane, bot, t));
 
     let podpis_listy = |nazwa: &str| {
         let opis = t.t(&format!("panel.lista_{nazwa}"));
@@ -312,7 +322,7 @@ pub fn odpowiedz_panelu(
     serwer: Id,
     dane: &mut Dane,
     d: &Value,
-    ja: Id,
+    bot: Konto,
     t: &Teksty,
     podpis: &str,
 ) -> Value {
@@ -322,7 +332,7 @@ pub fn odpowiedz_panelu(
         return uwaga(t, "blad.wlasciciel");
     }
     if d["type"] == json!(InteractionType::ApplicationCommand) {
-        let mut panel = tresc_panelu(serwer, dane, ja, t, podpis);
+        let mut panel = tresc_panelu(serwer, dane, bot, t, podpis);
         panel["flags"] = json!(MessageFlags::IS_COMPONENTS_V2 | MessageFlags::EPHEMERAL);
         return json!({ "type": InteractionResponseType::ChannelMessageWithSource, "data": panel });
     }
@@ -379,6 +389,6 @@ pub fn odpowiedz_panelu(
     if zmienione && let Err(blad) = dane.zapisz_ustawienia() {
         t.zglos(&blad);
     }
-    let panel = tresc_panelu(serwer, dane, ja, t, podpis);
+    let panel = tresc_panelu(serwer, dane, bot, t, podpis);
     json!({ "type": InteractionResponseType::UpdateMessage, "data": panel })
 }

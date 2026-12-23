@@ -1,5 +1,5 @@
 import { spawn } from 'node:child_process';
-import { existsSync, mkdtempSync } from 'node:fs';
+import { existsSync, mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -19,7 +19,14 @@ export const NAPRAWA_PO = 400;
 
 export const czekaj = (ms) => new Promise((gotowe) => setTimeout(gotowe, ms));
 
-export const nowyFolder = () => mkdtempSync(join(tmpdir(), 'antynuke-'));
+const foldery = [];
+process.once('exit', () => foldery.forEach((folder) => rmSync(folder, { recursive: true, force: true })));
+
+export function nowyFolder() {
+  const folder = mkdtempSync(join(tmpdir(), 'antynuke-'));
+  foldery.push(folder);
+  return folder;
+}
 
 export async function doczekaj(co, warunek, limit = 15_000) {
   const koniec = Date.now() + limit;

@@ -753,6 +753,35 @@ describe('scenariusze', { concurrency: 6 }, () => {
     },
   );
 
+  scenariusz(
+    'serwer wymaga 2FA, a właściciel bota go nie ma',
+    { wymaga2fa: true, bez2fa: true },
+    async ({ discord: d, osoby: o, kanaly }) => {
+      const zly = await odpowiedz(d, o.wlasciciel, komenda);
+      assert.match(JSON.stringify(zly), /Ten serwer wymaga 2FA/);
+      await wykonaj([
+        () => d.skasujKanal(o.sprawca, kanaly.regulamin),
+        () => d.skasujKanal(o.sprawca, kanaly.opinie),
+        () => d.skasujKanal(o.sprawca, kanaly.ticket),
+      ]);
+      await doczekaj('raport', () => d.wiadomosci.some((w) => w.zmian));
+      const raport = tekstyWiadomosci(d.wiadomosci[0]);
+      assert.match(raport, /Kara nie przeszła, sprawca dalej jest na serwerze/);
+      assert.match(raport, /Two factor is required for this operation/);
+
+      d.zmienWymog2fa(false);
+      await cisza(d);
+      const dobry = await odpowiedz(d, o.wlasciciel, komenda);
+      assert.match(JSON.stringify(dobry), /Wszystko gra/);
+      d.skasujKanal(o.sprawca, kanaly.logi);
+      await doczekaj('drugi raport', () => /Atak zatrzymany/.test(tekstyWiadomosci(d.wiadomosci.at(-1))));
+      await cisza(d);
+      assert.equal(d.serwer.osoby.has(o.sprawca), false);
+      assert.ok([...d.serwer.kanaly.values()].some(({ name }) => name === 'logi'));
+      return { odpowiedzi: [zly, dobry].map((panel) => d.podpisz(panel)), zadania: zadania(d) };
+    },
+  );
+
   scenariusz('zły token', { bezStartu: true }, async ({ bot, start, discord: d }) => {
     await bot.zatrzymaj('SIGKILL');
     const zly = start(undefined, { env: { TOKEN: 'inny-token' } });

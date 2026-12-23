@@ -32,7 +32,7 @@ export const komenda = (t) => ({
 
 const prog = ({ limit, minuty }, t) => (limit === 1 ? t('prog.od_razu') : t('prog.razy', { limit, minuty }));
 
-export function gotowosc({ id, stan }, ja, t) {
+export function gotowosc({ id, stan }, { ja, bez2fa }, t) {
   const mojaRola = stan.najwyzsza(ja);
   const nadBotem = Object.values(stan.role)
     .filter((rola) => rola.id !== id && grozne(rola.permissions))
@@ -44,10 +44,11 @@ export function gotowosc({ id, stan }, ja, t) {
     const nazwy = nadBotem.slice(0, NAJWIECEJ_ROL_W_OPISIE).map((rola) => kod(rola.name));
     uwagi.push(t('panel.za_nisko', { role: nazwy.join(', ') }));
   }
+  if (stan.wymaga_2fa && bez2fa) uwagi.push(t('panel.brak_2fa'));
   return uwagi.length ? uwagi.map((uwaga) => `- ${uwaga}`) : [t('panel.gotowe')];
 }
 
-export function trescPanelu(serwer, ja, t, podpis) {
+export function trescPanelu(serwer, bot, t, podpis) {
   const { stan, ustawienia } = serwer;
   const { wlaczone, akcje } = ustawienia;
   const logi = stan.kanaly[ustawienia.kanal_logow] ? ustawienia.kanal_logow : null;
@@ -97,7 +98,7 @@ export function trescPanelu(serwer, ja, t, podpis) {
     kreska(),
     tekst([`### ${t('panel.akcje')}`, ...opisAkcji].join('\n')),
     kreska(),
-    tekst([`### ${t('panel.gotowosc')}`, ...gotowosc(serwer, ja, t)].join('\n')),
+    tekst([`### ${t('panel.gotowosc')}`, ...gotowosc(serwer, bot, t)].join('\n')),
     kreska(),
     rzad({
       type: ComponentType.StringSelect,
@@ -158,7 +159,7 @@ export function oknoAkcji(klucz, { limit, minuty, kara }, t) {
 const polaOkna = (components) =>
   Object.fromEntries(components.map(({ component: pole }) => [pole.custom_id, pole.value ?? pole.values?.[0]]));
 
-export function odpowiedzPanelu(serwer, interakcja, ja, t, podpis) {
+export function odpowiedzPanelu(serwer, interakcja, bot, t, podpis) {
   const { type, data, member } = interakcja;
   const uwaga = (klucz) => ({
     type: InteractionResponseType.ChannelMessageWithSource,
@@ -169,7 +170,7 @@ export function odpowiedzPanelu(serwer, interakcja, ja, t, podpis) {
   if (member?.user.id !== serwer.stan.wlasciciel) return uwaga('blad.wlasciciel');
 
   const { ustawienia, stan } = serwer;
-  const panel = () => trescPanelu(serwer, ja, t, podpis);
+  const panel = () => trescPanelu(serwer, bot, t, podpis);
 
   if (type === InteractionType.ApplicationCommand) {
     const tresc = panel();

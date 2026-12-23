@@ -40,6 +40,7 @@
   "panel.gotowe": "All good. The bot has the Administrator permission and no dangerous role sits above its role.",
   "panel.brak_admina": "The bot does not have the Administrator permission, so it cannot restore every channel and role.",
   "panel.za_nisko": "The bot's role is too low. It cannot touch people with these roles: {role}. Drag its role to the very top.",
+  "panel.brak_2fa": "This server requires 2FA, but the account that owns the bot's application does not have it, so Discord will not let the bot punish or repair. Turn on 2FA on that account and restart the bot.",
   "panel.wybierz_akcje": "Change a limit or a punishment",
   "panel.lista_logi": "Log channel",
   "panel.lista_osoby": "Exempt people",

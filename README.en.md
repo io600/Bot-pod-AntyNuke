@@ -132,7 +132,7 @@ Everything is set in the `/antynuke` panel.
 
 **Turn protection off.** Do this before you rebuild the server. After you turn it back on, only new actions count.
 
-**Readiness.** The bot checks whether it has Administrator and whether its role is high enough.
+**Readiness.** The bot checks whether it has Administrator, whether its role is high enough and whether the server's 2FA requirement blocks it.
 
 <br clear="both">
 
@@ -197,6 +197,7 @@ Not sure which one to take? Take JavaScript.
 | “No token” | The file has to be named `.env`, not `.env.txt` or `.env.example`, and sit in the bot's folder. |
 | No `/antynuke` command | Only administrators can see it. Refresh Discord (Ctrl+R) and check that the bot is running. |
 | “The bot's role is too low” | Drag its role to the very top and click **Check again**. |
+| “This server requires 2FA” | Turn on 2FA on the Discord account that owns the application and start the bot again. |
 | The bot kicked someone you trust | Add them to the exempt list, invite them back and return their roles. |
 | “Discord will allow this again in … min” | Discord blocked that action for longer. Finish it by hand. |
 

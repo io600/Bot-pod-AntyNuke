@@ -1,4 +1,4 @@
-import { RateLimitError } from '@discordjs/rest';
+import { RateLimitError, REST } from '@discordjs/rest';
 import { Routes } from 'discord-api-types/v10';
 import { czekaj } from './narzedzia.js';
 
@@ -25,6 +25,12 @@ export async function wytrwale(praca, { przerwa, zglos, potrzebne = () => true }
     }
   }
   return null;
+}
+
+export class StalyRest extends REST {
+  setToken(token) {
+    return token ? super.setToken(token) : this;
+  }
 }
 
 export class Api {

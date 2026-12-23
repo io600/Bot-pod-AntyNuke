@@ -132,7 +132,7 @@ Wszystko ustawiasz w panelu `/antynuke`.
 
 **Wyłącz ochronę.** Zrób to przed przebudową serwera. Po włączeniu liczą się tylko nowe akcje.
 
-**Gotowość.** Bot sam sprawdza, czy ma Administratora i czy jego rola stoi dość wysoko.
+**Gotowość.** Bot sam sprawdza, czy ma Administratora, czy jego rola stoi dość wysoko i czy nie blokuje go wymóg 2FA na serwerze.
 
 <br clear="both">
 
@@ -197,6 +197,7 @@ Nie wiesz, którą wziąć? Weź JavaScript.
 | „Brak tokenu” | Plik musi nazywać się `.env`, a nie `.env.txt` ani `.env.example`, i leżeć w folderze bota. |
 | Nie ma komendy `/antynuke` | Widzą ją tylko administratorzy. Odśwież Discorda (Ctrl+R) i sprawdź, czy bot działa. |
 | „Rola bota stoi za nisko” | Przeciągnij jego rolę na samą górę i kliknij **Sprawdź jeszcze raz**. |
+| „Ten serwer wymaga 2FA” | Włącz 2FA na koncie Discorda, na którym założyłeś aplikację, i uruchom bota jeszcze raz. |
 | Bot wyrzucił kogoś zaufanego | Dodaj tę osobę do listy bez kar, zaproś ją i oddaj jej role. |
 | „Discord pozwoli na to dopiero za … min” | Discord zablokował tę czynność na dłużej. Dokończ ją ręcznie. |
 

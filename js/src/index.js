@@ -1,7 +1,6 @@
-import { REST } from '@discordjs/rest';
 import { WebSocketManager, WebSocketShardEvents } from '@discordjs/ws';
 import { GatewayCloseCodes, GatewayIntentBits } from 'discord-api-types/v10';
-import { Api, wytrwale, zaDlugo } from './api.js';
+import { Api, StalyRest, wytrwale, zaDlugo } from './api.js';
 import { Bot } from './bot.js';
 import { wczytajKonfig } from './konfig.js';
 import { trescBledu } from './narzedzia.js';
@@ -22,7 +21,8 @@ function przerwij(tresc) {
 
 if (!konfig.token) przerwij(t('konsola.brak_tokenu'));
 
-const rest = new REST({ api: `${konfig.api}/api`, retries: 0, rejectOnRateLimit: zaDlugo }).setToken(konfig.token);
+const rest = new StalyRest({ api: `${konfig.api}/api`, retries: 0, rejectOnRateLimit: zaDlugo });
+rest.setToken(konfig.token);
 const zglos = (blad) => console.error(t('konsola.blad', { tresc: trescBledu(blad) }));
 const bot = new Bot({ api: new Api(rest, t), t, konfig, zglos });
 

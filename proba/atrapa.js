@@ -1,6 +1,13 @@
 import { randomUUID } from 'node:crypto';
 import { createServer } from 'node:http';
-import { AuditLogEvent, ChannelType, GatewayOpcodes, OverwriteType, PermissionFlagsBits } from 'discord-api-types/v10';
+import {
+  AuditLogEvent,
+  ChannelType,
+  GatewayOpcodes,
+  GuildMFALevel,
+  OverwriteType,
+  PermissionFlagsBits,
+} from 'discord-api-types/v10';
 import { WebSocketServer } from 'ws';
 
 const EPOKA_DISCORDA = 1420070400000;
@@ -23,6 +30,15 @@ const zleDane = (message, code = 50035) => new Odmowa(400, code, message);
 
 const { Administrator } = PermissionFlagsBits;
 
+const TYLKO_Z_2FA = [
+  'KickMembers',
+  'BanMembers',
+  'ManageChannels',
+  'ManageGuild',
+  'ManageRoles',
+  'ManageWebhooks',
+].reduce((suma, nazwa) => suma | PermissionFlagsBits[nazwa], 0n);
+
 export const odNajnizszej = (a, b) => a.position - b.position || (BigInt(a.id) < BigInt(b.id) ? 1 : -1);
 
 const KANALY_SPOLECZNOSCI = [ChannelType.GuildAnnouncement, ChannelType.GuildStageVoice];
@@ -42,9 +58,10 @@ export class Discord {
     token = 'zmyslony-token',
     skutkiPrzedKasowaniem = false,
     intencjeWlaczone = true,
+    bez2fa = false,
     przeszkody = [],
   } = {}) {
-    Object.assign(this, { token, skutkiPrzedKasowaniem, intencjeWlaczone });
+    Object.assign(this, { token, skutkiPrzedKasowaniem, intencjeWlaczone, bez2fa });
     for (const przeszkoda of przeszkody) this.przeszkadzaj(...przeszkoda);
   }
 
@@ -76,13 +93,14 @@ export class Discord {
     await new Promise((gotowe) => this.http.close(gotowe));
   }
 
-  zalozSerwer({ id = nowyId(), nazwa, wlasciciel, bot, vanity = null, funkcje = [] }) {
+  zalozSerwer({ id = nowyId(), nazwa, wlasciciel, bot, vanity = null, funkcje = [], wymaga2fa = false }) {
     this.serwer = {
       id,
       nazwa,
       wlasciciel,
       vanity,
       funkcje,
+      wymaga2fa,
       dolaczyl: new Date(Date.now() - 86_400_000).toISOString(),
       role: new Map(),
       kanaly: new Map(),
@@ -166,7 +184,7 @@ export class Discord {
   }
 
   opiszSerwer() {
-    const { id, nazwa, wlasciciel, dolaczyl, funkcje, vanity, role, kanaly, osoby } = this.serwer;
+    const { id, nazwa, wlasciciel, dolaczyl, funkcje, wymaga2fa, vanity, role, kanaly, osoby } = this.serwer;
     return {
       id,
       name: nazwa,
@@ -191,7 +209,7 @@ export class Discord {
       verification_level: 0,
       default_message_notifications: 0,
       explicit_content_filter: 0,
-      mfa_level: 0,
+      mfa_level: wymaga2fa ? GuildMFALevel.Elevated : GuildMFALevel.None,
       premium_tier: 0,
       nsfw_level: 0,
       system_channel_flags: 0,
@@ -216,7 +234,13 @@ export class Discord {
       this.#sesje.add(gniazdo);
       this.#dispatch(gniazdo, 'READY', {
         v: 10,
-        user: { ...this.serwer.osoby.get(this.bot).user, verified: true, email: null, flags: 0 },
+        user: {
+          ...this.serwer.osoby.get(this.bot).user,
+          verified: true,
+          email: null,
+          flags: 0,
+          mfa_enabled: !this.bez2fa,
+        },
         guilds: [{ id: this.serwer.id, unavailable: true }],
         session_id: randomUUID(),
         resume_gateway_url: this.adres.replace('http', 'ws'),
@@ -415,6 +439,14 @@ export class Discord {
   #wymagaj(kto, uprawnienie) {
     if (!this.serwer.osoby.has(kto)) throw new Odmowa(403, 50001, 'Missing Access');
     if (!(this.#uprawnienia(kto) & uprawnienie)) throw bezUprawnien();
+    if (kto === this.bot && this.bez2fa && this.serwer.wymaga2fa && uprawnienie & TYLKO_Z_2FA) {
+      throw new Odmowa(401, 60003, 'Two factor is required for this operation');
+    }
+  }
+
+  zmienWymog2fa(wymaga2fa) {
+    this.serwer.wymaga2fa = wymaga2fa;
+    this.wyslij('GUILD_UPDATE', this.opiszSerwer());
   }
 
   #wymagajWyzszej(kto, rola) {

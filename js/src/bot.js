@@ -22,6 +22,7 @@ export class Bot {
   #zglos;
   #serwery = new Map();
   #ja = '';
+  #bez2fa = false;
 
   constructor({ api, t, konfig, zglos }) {
     this.#api = api;
@@ -95,6 +96,7 @@ export class Bot {
 
   async #start({ user, application }) {
     this.#ja = user.id;
+    this.#bez2fa = user.mfa_enabled === false;
     console.log(this.#t('konsola.start', { nazwa: user.username }));
     await this.#wytrwale(() => this.#api.komendy(application.id, [komenda(this.#t)]));
   }
@@ -255,7 +257,8 @@ export class Bot {
     const nasza = d.data?.name === 'antynuke' || d.data?.custom_id?.startsWith('an:');
     if (!nasza) return;
     const serwer = this.#serwery.get(d.guild_id);
-    await this.#api.odpowiedz(d, odpowiedzPanelu(serwer, d, this.#ja, this.#t, this.#konfig.podpis));
+    const bot = { ja: this.#ja, bez2fa: this.#bez2fa };
+    await this.#api.odpowiedz(d, odpowiedzPanelu(serwer, d, bot, this.#t, this.#konfig.podpis));
   }
 
   #posprzataj() {
