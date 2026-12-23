@@ -1,0 +1,22 @@
+{
+  "wlaczone": true,
+  "kanal_logow": null,
+  "whitelist": {
+    "osoby": [],
+    "role": []
+  },
+  "akcje": {
+    "kasowanie_kanalow": { "limit": 3, "minuty": 10, "kara": "kick" },
+    "tworzenie_kanalow": { "limit": 3, "minuty": 10, "kara": "kick" },
+    "kasowanie_rol": { "limit": 3, "minuty": 10, "kara": "kick" },
+    "tworzenie_rol": { "limit": 3, "minuty": 10, "kara": "kick" },
+    "bany": { "limit": 3, "minuty": 10, "kara": "kick" },
+    "kicki": { "limit": 3, "minuty": 10, "kara": "kick" },
+    "prune": { "limit": 1, "minuty": 10, "kara": "kick" },
+    "przerwy": { "limit": 3, "minuty": 10, "kara": "kick" },
+    "dodanie_bota": { "limit": 1, "minuty": 10, "kara": "kick" },
+    "webhooki": { "limit": 3, "minuty": 10, "kara": "kick" },
+    "uprawnienia": { "limit": 3, "minuty": 10, "kara": "kick" },
+    "vanity": { "limit": 1, "minuty": 10, "kara": "kick" }
+  }
+}

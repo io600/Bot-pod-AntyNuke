@@ -1,0 +1,22 @@
+{
+  "name": "bot-pod-antynuke",
+  "version": "1.0.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "workspaces": [
+    "js"
+  ],
+  "scripts": {
+    "start": "node js/src/index.js",
+    "test": "npm test -w js",
+    "proba": "node --test proba/proba.test.js"
+  },
+  "devDependencies": {
+    "discord-api-types": "^0.38.64",
+    "ws": "^8.18.3"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

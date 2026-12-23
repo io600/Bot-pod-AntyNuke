@@ -1,0 +1,305 @@
+{
+  "env": [
+    { "tekst": "TOKEN=abc\nJEZYK=pl\n", "wynik": { "TOKEN": "abc", "JEZYK": "pl" } },
+    { "tekst": "\uFEFFTOKEN=abc\r\n\r\n  JEZYK = en \r\n", "wynik": { "TOKEN": "abc", "JEZYK": "en" } },
+    { "tekst": "TOKEN=abc#def\nPODPIS=\"a # b\"\n#JEZYK=en", "wynik": { "TOKEN": "abc", "PODPIS": "a # b" } },
+    { "tekst": "export TOKEN='a b'\nPODPIS=`x \"y\"`\nDANE=\n", "wynik": { "TOKEN": "a b", "PODPIS": "x \"y\"", "DANE": "" } },
+    { "tekst": "PODPIS=\"a\\nb\"\nDANE='a\\nb'", "wynik": { "PODPIS": "a\nb", "DANE": "a\\nb" } },
+    { "tekst": "TOKEN=\"abc\nJEZYK=pl", "wynik": { "TOKEN": "\"abc", "JEZYK": "pl" } },
+    { "tekst": "TOKEN=stary\nTOKEN=a=b==\nzwykły tekst\n=bez nazwy", "wynik": { "TOKEN": "a=b==" } },
+    { "tekst": "TOKEN = \"abc\" # mój\nJEZYK=en # angielski\nPODPIS=\"\"\nexport =x", "wynik": { "TOKEN": "abc", "JEZYK": "en", "PODPIS": "" } }
+  ],
+
+  "formularz": [
+    { "pola": ["3", "10", "kick"], "wynik": { "limit": 3, "minuty": 10, "kara": "kick" } },
+    { "pola": [" 50 ", "60", "brak"], "wynik": { "limit": 50, "minuty": 60, "kara": "brak" } },
+    { "pola": ["0", "10", "kick"], "wynik": null },
+    { "pola": ["51", "10", "kick"], "wynik": null },
+    { "pola": ["3", "61", "kick"], "wynik": null },
+    { "pola": ["-1", "10", "kick"], "wynik": null },
+    { "pola": ["+3", "10", "kick"], "wynik": null },
+    { "pola": ["1.5", "10", "kick"], "wynik": null },
+    { "pola": ["", "10", "kick"], "wynik": null },
+    { "pola": ["trzy", "10", "kick"], "wynik": null },
+    { "pola": ["3", "10", "wyrzuć"], "wynik": null }
+  ],
+
+  "ustawienia": [
+    { "zapisane": null, "zmiany": {} },
+    { "zapisane": { "wlaczone": false, "nieznane": 1 }, "zmiany": { "wlaczone": false } },
+    { "zapisane": { "kanal_logow": "7", "whitelist": { "role": ["8"] } }, "zmiany": { "kanal_logow": "7", "whitelist": { "osoby": [], "role": ["8"] } } },
+    { "zapisane": { "akcje": { "bany": { "limit": 5 }, "nieznana": { "limit": 1 } } }, "zmiany": { "akcje": { "bany": { "limit": 5, "minuty": 10, "kara": "kick" } } } },
+    { "zapisane": { "wlaczone": "tak" }, "zmiany": null },
+    { "zapisane": { "kanal_logow": "logi" }, "zmiany": null },
+    { "zapisane": { "whitelist": { "osoby": ["szef"] } }, "zmiany": null },
+    { "zapisane": { "whitelist": { "osoby": "7" } }, "zmiany": null },
+    { "zapisane": { "akcje": { "bany": { "limit": 0 } } }, "zmiany": null },
+    { "zapisane": { "akcje": { "bany": { "minuty": 61 } } }, "zmiany": null },
+    { "zapisane": { "akcje": { "bany": { "limit": 2.5 } } }, "zmiany": null },
+    { "zapisane": { "akcje": { "bany": { "kara": "nic" } } }, "zmiany": null }
+  ],
+
+  "rozpoznaj": [
+    { "wpis": { "action_type": 12 }, "wynik": "kasowanie_kanalow" },
+    { "wpis": { "action_type": 10 }, "wynik": "tworzenie_kanalow" },
+    { "wpis": { "action_type": 32 }, "wynik": "kasowanie_rol" },
+    { "wpis": { "action_type": 30 }, "wynik": "tworzenie_rol" },
+    { "wpis": { "action_type": 22 }, "wynik": "bany" },
+    { "wpis": { "action_type": 20 }, "wynik": "kicki" },
+    { "wpis": { "action_type": 21 }, "wynik": "prune" },
+    { "wpis": { "action_type": 28 }, "wynik": "dodanie_bota" },
+    { "wpis": { "action_type": 50 }, "wynik": "webhooki" },
+    { "wpis": { "action_type": 23 }, "wynik": null },
+    { "wpis": { "action_type": 9999 }, "wynik": null },
+    { "wpis": { "action_type": 24, "changes": [{ "key": "communication_disabled_until", "new_value": "2026-01-01T00:00:00Z" }] }, "wynik": "przerwy" },
+    { "wpis": { "action_type": 24, "changes": [{ "key": "communication_disabled_until", "old_value": "2026-01-01T00:00:00Z" }] }, "wynik": null },
+    { "wpis": { "action_type": 24, "changes": [{ "key": "nick", "new_value": "abc" }] }, "wynik": null },
+    { "wpis": { "action_type": 1, "changes": [{ "key": "vanity_url_code", "old_value": "stary", "new_value": "nowy" }] }, "wynik": "vanity" },
+    { "wpis": { "action_type": 1, "changes": [{ "key": "vanity_url_code", "new_value": "pierwszy" }] }, "wynik": null },
+    { "wpis": { "action_type": 1, "changes": [{ "key": "name", "old_value": "a", "new_value": "b" }] }, "wynik": null },
+    { "wpis": { "action_type": 31, "changes": [{ "key": "permissions", "old_value": "0", "new_value": "8" }] }, "wynik": "uprawnienia" },
+    { "wpis": { "action_type": 31, "changes": [{ "key": "permissions", "old_value": "1024", "new_value": "1028" }] }, "wynik": "uprawnienia" },
+    { "wpis": { "action_type": 31, "changes": [{ "key": "permissions", "old_value": "8", "new_value": "0" }] }, "wynik": null },
+    { "wpis": { "action_type": 31, "changes": [{ "key": "permissions", "old_value": "8", "new_value": "1032" }] }, "wynik": null },
+    { "wpis": { "action_type": 31, "changes": [{ "key": "permissions", "old_value": 0, "new_value": "abc" }] }, "wynik": null },
+    { "wpis": { "action_type": 31, "changes": [{ "key": "name", "old_value": "a", "new_value": "b" }] }, "wynik": null },
+    { "wpis": { "action_type": 25, "changes": [{ "key": "$add", "new_value": [{ "id": "2", "name": "admin" }] }] }, "wynik": "uprawnienia" },
+    { "wpis": { "action_type": 25, "changes": [{ "key": "$add", "new_value": [{ "id": "1", "name": "zwykła" }] }] }, "wynik": null },
+    { "wpis": { "action_type": 25, "changes": [{ "key": "$remove", "new_value": [{ "id": "2", "name": "admin" }] }] }, "wynik": null },
+    { "wpis": { "action_type": 25, "changes": [{ "key": "$add", "new_value": [{ "id": "3", "name": "bez kar" }] }] }, "wynik": "uprawnienia", "od_razu": true },
+    { "wpis": { "action_type": 25, "changes": [{ "key": "$add", "new_value": "tekst" }] }, "wynik": null },
+    { "wpis": { "action_type": 25, "changes": [null, { "key": "$add", "new_value": [null, {}, { "id": "2" }] }] }, "wynik": "uprawnienia" },
+    { "wpis": { "action_type": 25, "changes": { "key": "$add" } }, "wynik": null }
+  ],
+
+  "decyzje": [
+    {
+      "nazwa": "trzeci kanał w oknie",
+      "wpisy": [[0, 12, "10"], [4, 12, "10"], [9, 12, "10"]],
+      "wynik": [null, null, ["kasowanie_kanalow", 3]]
+    },
+    {
+      "nazwa": "okno się przesuwa",
+      "wpisy": [[0, 12, "10"], [5, 12, "10"], [10, 12, "10"], [11, 12, "10"]],
+      "wynik": [null, null, null, ["kasowanie_kanalow", 3]]
+    },
+    {
+      "nazwa": "każda akcja i każda osoba liczy się osobno",
+      "wpisy": [[0, 12, "10"], [0, 32, "10"], [0, 22, "10"], [1, 12, "11"], [1, 12, "10"]],
+      "wynik": [null, null, null, null, null]
+    },
+    {
+      "nazwa": "wpis bez sprawcy",
+      "wpisy": [[0, 21, null], [0, 28, null]],
+      "wynik": [null, null]
+    },
+    {
+      "nazwa": "właściciel, bot, osoba i rola bez kar",
+      "wpisy": [[0, 21, "1"], [0, 21, "2"], [0, 21, "3"], [0, 21, "4"], [0, 21, "10"]],
+      "wynik": [null, null, null, null, ["prune", 1]]
+    },
+    {
+      "nazwa": "rola bez kar nadana samemu sobie nie chroni",
+      "wpisy": [[0, 25, "4", "4", [{ "key": "$add", "new_value": [{ "id": "102", "name": "bez kar" }] }]]],
+      "wynik": [["uprawnienia", 1]]
+    },
+    {
+      "nazwa": "nadanie roli bez kar przez obcą osobę",
+      "wpisy": [[0, 25, "10", "11", [{ "key": "$add", "new_value": [{ "id": "102", "name": "bez kar" }] }]]],
+      "wynik": [["uprawnienia", 1]]
+    },
+    {
+      "nazwa": "bot liczony tylko przy niszczeniu",
+      "wpisy": [[0, 10, "5", "50"], [0, 10, "5", "51"], [0, 10, "5", "52"], [1, 12, "5", "50"], [1, 12, "5", "51"], [1, 12, "5", "52"], [2, 12, "5", "60"], [2, 12, "5", "61"], [2, 12, "5", "62"]],
+      "wynik": [null, null, null, null, null, null, null, null, ["kasowanie_kanalow", 3]]
+    },
+    {
+      "nazwa": "dodanie bota od razu, ale nie tego",
+      "wpisy": [[0, 28, "10", "2"], [0, 28, "10", "77"]],
+      "wynik": [null, ["dodanie_bota", 1]]
+    },
+    {
+      "nazwa": "niedawno ukarany nie ma zapasu",
+      "ukarani": { "10": 0 },
+      "wpisy": [[9, 12, "10"], [9, 12, "11"], [10, 32, "10"]],
+      "wynik": [["kasowanie_kanalow", 1], null, null]
+    },
+    {
+      "nazwa": "w trakcie kary wpisy tylko się zbierają",
+      "trwa": ["10"],
+      "wpisy": [[0, 21, "10"], [0, 12, "10"]],
+      "wynik": [null, null]
+    },
+    {
+      "nazwa": "wyłączona ochrona",
+      "ustawienia": { "wlaczone": false },
+      "wpisy": [[0, 21, "10"]],
+      "wynik": [null]
+    },
+    {
+      "nazwa": "wpisy sprzed włączenia",
+      "od": 5,
+      "wpisy": [[4, 21, "10"], [5, 21, "10"]],
+      "wynik": [null, ["prune", 1]]
+    },
+    {
+      "nazwa": "akcja niepilnowana i tylko log",
+      "ustawienia": { "akcje": { "prune": { "kara": "brak" }, "bany": { "kara": "log", "limit": 2 } } },
+      "ukarani": { "10": 0 },
+      "wpisy": [[1, 21, "10"], [1, 22, "10"], [2, 22, "10"]],
+      "wynik": [null, null, ["bany", 2]]
+    }
+  ],
+
+  "kary": [
+    { "nazwa": "kick zostaje kickiem", "role": [["1", 1], ["9", 9]], "ja": ["9"], "sprawca": ["1"], "wybrana": "kick", "wynik": ["kick", []] },
+    { "nazwa": "zabranie ról", "role": [["1", 1, "8"], ["2", 2], ["9", 9]], "ja": ["9"], "sprawca": ["1", "2"], "wybrana": "role", "wynik": ["role", []] },
+    { "nazwa": "zwykła rola integracji może zostać", "role": [["1", 1, "8"], ["2", 2, "0", true], ["9", 9]], "ja": ["9"], "sprawca": ["1", "2"], "wybrana": "role", "wynik": ["role", ["2"]] },
+    { "nazwa": "groźna rola integracji to kick", "role": [["1", 1], ["2", 2, "8", true], ["9", 9]], "ja": ["9"], "sprawca": ["1", "2"], "wybrana": "role", "wynik": ["kick", ["2"]] },
+    { "nazwa": "groźna rola nad botem to kick", "role": [["1", 1], ["2", 5], ["9", 5], ["3", 6, "4"]], "ja": ["9"], "sprawca": ["1", "3"], "wybrana": "role", "wynik": ["kick", ["3"]], "za_nisko": true },
+    { "nazwa": "bez ról to kick", "role": [["9", 9]], "ja": ["9"], "sprawca": [], "wybrana": "role", "wynik": ["kick", []] },
+    { "nazwa": "bot to kick", "role": [["1", 1, "8"], ["9", 9]], "ja": ["9"], "sprawca": ["1"], "bot": true, "wybrana": "role", "wynik": ["kick", []] },
+    { "nazwa": "ta sama pozycja, niższe id stoi wyżej", "role": [["1", 5, "8"], ["9", 5]], "ja": ["9"], "sprawca": ["1"], "wybrana": "role", "wynik": ["kick", ["1"]], "za_nisko": true }
+  ],
+
+  "kolejnosc_rol": [
+    {
+      "nazwa": "po kolei, gdy starcza numerów",
+      "role": [["11", 1], ["2", 1], ["13", 2], ["4", 3], ["9", 5]],
+      "kolejnosc": ["2", "3", "4", "1"],
+      "zamienniki": { "1": "11", "3": "13" },
+      "odtworzone": ["11", "13"],
+      "wynik": { "kolejnosc": ["2", "13", "4", "11"], "na_miejscu": false, "pozycje": [["2", 1], ["13", 2], ["4", 3], ["11", 4]] }
+    },
+    {
+      "nazwa": "wspólne pozycje, gdy numerów brakuje",
+      "role": [["13", 1], ["2", 1], ["11", 1], ["6", 2], ["5", 2], ["14", 1], ["7", 3], ["9", 4]],
+      "kolejnosc": ["3", "2", "1", "6", "5", "4", "7"],
+      "zamienniki": { "1": "11", "3": "13", "4": "14" },
+      "odtworzone": ["11", "13", "14"],
+      "wynik": { "kolejnosc": ["13", "2", "11", "6", "5", "14", "7"], "na_miejscu": false, "pozycje": [["13", 1], ["2", 1], ["11", 2], ["6", 2], ["5", 2], ["14", 3], ["7", 3]] }
+    },
+    {
+      "nazwa": "bez miejsca ruszają się tylko odtworzone",
+      "role": [["16", 1], ["5", 1], ["14", 1], ["3", 1], ["12", 1], ["1", 1], ["7", 2], ["9", 3]],
+      "kolejnosc": ["6", "5", "4", "3", "2", "1", "7"],
+      "zamienniki": { "6": "16", "4": "14", "2": "12" },
+      "odtworzone": ["16", "14", "12"],
+      "wynik": { "kolejnosc": ["16", "5", "14", "3", "12", "1", "7"], "na_miejscu": false, "pozycje": [["12", 1], ["14", 1], ["16", 1]] }
+    },
+    {
+      "nazwa": "nowe role idą na dół, a role nad botem zostają",
+      "role": [["20", 1], ["1", 2], ["2", 3], ["9", 4], ["3", 5]],
+      "kolejnosc": ["2", "1", "3"],
+      "zamienniki": {},
+      "odtworzone": ["1"],
+      "wynik": { "kolejnosc": ["20", "2", "1", "3"], "na_miejscu": false, "pozycje": [["20", 1], ["2", 2], ["1", 3]] }
+    },
+    {
+      "nazwa": "wszystko na miejscu",
+      "role": [["12", 1], ["3", 2], ["1", 2], ["9", 9]],
+      "kolejnosc": ["2", "3", "1"],
+      "zamienniki": { "2": "12" },
+      "odtworzone": ["12"],
+      "wynik": { "kolejnosc": ["12", "3", "1"], "na_miejscu": true, "pozycje": [["12", 1], ["3", 2], ["1", 3]] }
+    }
+  ],
+
+  "kolejnosc_kanalow": [
+    {
+      "nazwa": "tylko sąsiedzi odtworzonego kanału",
+      "kanaly": [["1", 4, null, 0], ["2", 4, null, 1], ["3", 0, "1", 2], ["14", 0, "1", 9], ["5", 0, "1", 4], ["6", 0, "2", 5]],
+      "odtworzone": [["14", "4", 3]],
+      "wynik": [["3", 2], ["14", 3], ["5", 4]]
+    },
+    {
+      "nazwa": "powtórzone pozycje rozchodzą się po kolei",
+      "kanaly": [["11", 0, null, 0], ["2", 0, null, 0], ["13", 2, null, 0], ["4", 2, null, 0], ["5", 4, null, 0], ["16", 0, null, 0]],
+      "odtworzone": [["11", "1", 0], ["13", "3", 0], ["16", "6", 0]],
+      "wynik": [["11", 0], ["2", 1], ["13", 0], ["4", 1], ["5", 0], ["16", 2]]
+    },
+    {
+      "nazwa": "kanał skasowany drugi raz",
+      "kanaly": [["1", 0, null, 0]],
+      "odtworzone": [["12", "2", 1]],
+      "wynik": []
+    }
+  ],
+
+  "wersje_kanalu": [
+    {
+      "nazwa": "zwykły tekstowy bez niczego",
+      "kanal": { "id": "1", "type": 0, "name": "czat", "position": 1, "permission_overwrites": [] },
+      "wynik": [{ "type": 0, "name": "czat", "position": 1, "permission_overwrites": [] }]
+    },
+    {
+      "nazwa": "ogłoszenia z tematem i dostępem osoby",
+      "kanal": { "id": "1", "type": 5, "name": "info", "position": 1, "parent_id": "7", "topic": "temat", "permission_overwrites": [{ "id": "8", "type": 0, "allow": "1", "deny": "0" }, { "id": "9", "type": 1, "allow": "1", "deny": "0" }] },
+      "wynik": [
+        { "type": 5, "name": "info", "position": 1, "parent_id": "7", "topic": "temat", "permission_overwrites": [{ "id": "8", "type": 0, "allow": "1", "deny": "0" }, { "id": "9", "type": 1, "allow": "1", "deny": "0" }] },
+        { "type": 5, "name": "info", "position": 1, "parent_id": "7", "topic": "temat", "permission_overwrites": [{ "id": "8", "type": 0, "allow": "1", "deny": "0" }] },
+        { "type": 0, "name": "info", "position": 1, "parent_id": "7", "topic": "temat", "permission_overwrites": [{ "id": "8", "type": 0, "allow": "1", "deny": "0" }, { "id": "9", "type": 1, "allow": "1", "deny": "0" }] },
+        { "type": 0, "name": "info", "position": 1, "parent_id": "7", "topic": "temat", "permission_overwrites": [{ "id": "8", "type": 0, "allow": "1", "deny": "0" }] },
+        { "type": 0, "name": "info", "position": 1, "parent_id": "7", "permission_overwrites": [{ "id": "8", "type": 0, "allow": "1", "deny": "0" }] }
+      ]
+    },
+    {
+      "nazwa": "scena staje się głosowym",
+      "kanal": { "id": "1", "type": 13, "name": "scena", "position": 0, "permission_overwrites": [] },
+      "wynik": [
+        { "type": 13, "name": "scena", "position": 0, "permission_overwrites": [] },
+        { "type": 2, "name": "scena", "position": 0, "permission_overwrites": [] }
+      ]
+    }
+  ],
+
+  "wersje_roli": [
+    {
+      "nazwa": "gradient i emoji",
+      "rola": { "id": "1", "name": "vip", "permissions": "8", "color": 5, "colors": { "primary_color": 5, "secondary_color": 6, "tertiary_color": null }, "hoist": true, "mentionable": false, "unicode_emoji": "⭐" },
+      "wynik": [
+        { "name": "vip", "permissions": "8", "colors": { "primary_color": 5, "secondary_color": 6, "tertiary_color": null }, "hoist": true, "mentionable": false, "unicode_emoji": "⭐" },
+        { "name": "vip", "permissions": "8", "color": 5, "hoist": true, "mentionable": false }
+      ]
+    },
+    {
+      "nazwa": "stary zapis z samym kolorem",
+      "rola": { "id": "1", "name": "vip", "permissions": "0", "color": 7 },
+      "wynik": [
+        { "name": "vip", "permissions": "0", "colors": { "primary_color": 7 }, "hoist": false, "mentionable": false },
+        { "name": "vip", "permissions": "0", "color": 7, "hoist": false, "mentionable": false }
+      ]
+    }
+  ],
+
+  "stan": [
+    {
+      "nazwa": "kolejność pamięta skasowane role",
+      "role": [["1", 1], ["2", 2], ["3", 3], ["4", 4]],
+      "kroki": [["usun_role", "2"], ["usun_role", "3"], ["zapisz_role", { "id": "5", "name": "nowa", "permissions": "0", "position": 1 }], ["usun_role", "1"]],
+      "kolejnosc": ["5", "1", "2", "3", "4"]
+    },
+    {
+      "nazwa": "osoby z rolą, także gdy Discord zabrał ją wcześniej",
+      "role": [["1", 1], ["2", 2]],
+      "osoby": { "20": ["1", "2"], "21": ["1"], "22": ["2"] },
+      "kroki": [["zapisz_osobe", { "user": { "id": "20", "username": "a" }, "roles": ["2"] }], ["usun_role", "1"]],
+      "osoby_roli": { "1": ["20", "21"] }
+    },
+    {
+      "nazwa": "kanały kategorii, przed jej skasowaniem i po",
+      "kanaly": [["1", 4, null, 0], ["2", 0, "1", 1], ["3", 0, "1", 2], ["4", 0, "1", 3], ["5", 0, null, 4]],
+      "kroki": [
+        ["zapisz_kanal", { "id": "2", "type": 0, "name": "b", "position": 1, "permission_overwrites": [] }],
+        ["usun_kanal", "1"],
+        ["zapisz_kanal", { "id": "3", "type": 0, "name": "c", "position": 2, "permission_overwrites": [] }],
+        ["usun_kanal", "3"],
+        ["usun_kanal", "5"]
+      ],
+      "dzieci": { "1": ["2", "3", "4"], "3": [], "5": [] },
+      "kategorie": { "1": null, "3": "1", "5": null }
+    }
+  ],
+
+  "czas": [{ "id": "175928847299117063", "ms": 1462015105796 }]
+}
